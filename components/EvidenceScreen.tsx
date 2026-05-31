@@ -208,7 +208,7 @@ export default function EvidenceScreen({
         <div>
           <strong>After you submit:</strong> The AI adjuster will read your
           full account and generate 4 targeted follow-up questions. This
-          takes <strong>3–5 minutes</strong>.
+          takes <strong>1–3 minutes</strong>.
           <br />
           <span style={{ marginTop: "6px", display: "block", opacity: 0.85 }}>
             You can close this tab and return later. Use your Claim ID{" "}

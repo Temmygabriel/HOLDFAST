@@ -244,11 +244,11 @@ export default function ClaimLookupScreen({
               </span>
               <span style={{ fontSize: "13px" }}>
                 {claim.status === "questioning" &&
-                  "The AI is generating your questions. This takes 3–5 minutes. Resume below when ready."}
+                  "The AI is generating your questions. This takes 1–3 minutes. Resume below when ready."}
                 {claim.status === "answering" &&
                   "Your questions are ready and waiting for your answers."}
                 {claim.status === "judging" &&
-                  "The AI is rendering your verdict. This takes 3–5 minutes."}
+                  "The AI is rendering your verdict. This takes 1–3 minutes."}
                 {claim.status === "submitted" &&
                   "Stage 1 is incomplete. Resume to continue your incident report."}
                 {claim.status === "evidence" &&

@@ -285,7 +285,7 @@ export default function AnswersScreen({
         <div>
           <strong>After you submit:</strong> The AI will analyse all four
           stages of your claim for internal consistency and render a
-          credibility verdict. This takes <strong>3–5 minutes</strong>.
+          credibility verdict. This takes <strong>1–3 minutes</strong>.
           <br />
           <span
             style={{ marginTop: "6px", display: "block", opacity: 0.85 }}

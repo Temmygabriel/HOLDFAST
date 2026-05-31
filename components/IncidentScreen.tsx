@@ -56,6 +56,7 @@ export default function IncidentScreen({
   const [date, setDate]         = useState("");
   const [location, setLocation] = useState("");
   const [value, setValue]       = useState("");
+  const [currency, setCurrency]  = useState("USD");
   const [copied, setCopied]     = useState(false);
 
   const isLoading = !!loading;
@@ -74,7 +75,7 @@ export default function IncidentScreen({
 
   function handleSubmit() {
     if (!canSubmit) return;
-    onSubmit(report.trim(), date.trim(), location.trim(), value.trim());
+    onSubmit(report.trim(), date.trim(), location.trim(), currency + " " + value.trim());
   }
 
   return (
@@ -161,16 +162,44 @@ export default function IncidentScreen({
         <label className="field-label">
           Estimated Claim Value <span className="field-label-required">*</span>
         </label>
-        <input
-          type="text"
-          placeholder="e.g. $4,500 or £1,200 — include currency..."
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          disabled={isLoading}
-          maxLength={60}
-        />
+        <div style={{ display: "flex", gap: "8px", alignItems: "stretch" }}>
+          <select
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+            disabled={isLoading}
+            style={{
+              width: "auto",
+              flexShrink: 0,
+              fontFamily: "var(--font-mono)",
+              fontWeight: 700,
+              fontSize: "14px",
+              letterSpacing: "0.04em",
+              background: "var(--surface-2)",
+              border: "1.5px solid var(--border-mid)",
+              borderRadius: "var(--radius-md)",
+              padding: "10px 12px",
+              color: "var(--text-primary)",
+              cursor: "pointer",
+              appearance: "auto",
+            }}
+          >
+            <option value="USD">$ USD</option>
+            <option value="GBP">£ GBP</option>
+            <option value="EUR">€ EUR</option>
+            <option value="NGN">₦ NGN</option>
+          </select>
+          <input
+            type="number"
+            placeholder="0.00"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            disabled={isLoading}
+            min="0"
+            style={{ flex: 1, margin: 0 }}
+          />
+        </div>
         <span className="field-hint">
-          Include currency. This figure will be tested for plausibility by the AI.
+          Select your currency and enter the amount. This figure will be tested for plausibility by the AI.
         </span>
       </div>
 

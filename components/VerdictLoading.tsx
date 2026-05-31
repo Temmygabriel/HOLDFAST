@@ -7,6 +7,8 @@
 // already answered all questions so there's nothing left to do.
 // The verdict will be on-chain when they return.
 
+import { useState } from "react";
+
 interface VerdictLoadingProps {
   claimId: string;
   onHome: () => void;
@@ -16,8 +18,22 @@ export default function VerdictLoading({
   claimId,
   onHome,
 }: VerdictLoadingProps) {
+  const [copied, setCopied] = useState(false);
+
   function copyClaimId() {
-    navigator.clipboard.writeText(claimId);
+    navigator.clipboard.writeText(claimId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      const el = document.createElement("textarea");
+      el.value = claimId;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   return (
@@ -59,7 +75,7 @@ export default function VerdictLoading({
               letterSpacing: "0.06em",
             }}
           >
-            Analysing consistency — 3–5 minutes
+            Analysing consistency — 1–3 minutes
           </p>
 
         </div>
@@ -111,7 +127,7 @@ export default function VerdictLoading({
               {claimId}
             </div>
             <button className="claim-id-copy" onClick={copyClaimId}>
-              Copy
+              {copied ? "Copied ✓" : "Copy"}
             </button>
           </div>
 

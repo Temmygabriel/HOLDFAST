@@ -6,13 +6,29 @@
 // No home button here — user should either wait or close and return.
 // The Claim ID is the escape hatch.
 
+import { useState } from "react";
+
 interface QuestionsLoadingProps {
   claimId: string;
 }
 
 export default function QuestionsLoading({ claimId }: QuestionsLoadingProps) {
+  const [copied, setCopied] = useState(false);
+
   function copyClaimId() {
-    navigator.clipboard.writeText(claimId);
+    navigator.clipboard.writeText(claimId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      const el = document.createElement("textarea");
+      el.value = claimId;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   return (
@@ -53,7 +69,7 @@ export default function QuestionsLoading({ claimId }: QuestionsLoadingProps) {
               letterSpacing: "0.06em",
             }}
           >
-            Generating targeted questions — 3–5 minutes
+            Generating targeted questions — 1–3 minutes
           </p>
         </div>
 
@@ -104,7 +120,7 @@ export default function QuestionsLoading({ claimId }: QuestionsLoadingProps) {
               {claimId}
             </div>
             <button className="claim-id-copy" onClick={copyClaimId}>
-              Copy
+              {copied ? "Copied ✓" : "Copy"}
             </button>
           </div>
 
